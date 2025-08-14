@@ -1,0 +1,70 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "x3p0/pages-dropdown",
+	"title": "X3P0: Pages Dropdown",
+	"description": "Display a dropdown menu of pages using wp_dropdown_pages().",
+	"keywords": [
+		"pages",
+		"dropdown",
+		"navigation",
+		"select"
+	],
+	"category": "widgets",
+	"icon": "menu-alt",
+	"supports": {
+		"html": false,
+		"className": true,
+		"customClassName": true,
+		"anchor": false,
+		"align": false
+	},
+	"attributes": {
+		"showOptionNone": {
+			"type": "string",
+			"default": ""
+		},
+		"showOptionAll": {
+			"type": "string",
+			"default": ""
+		},
+		"orderBy": {
+			"type": "string",
+			"default": "post_title",
+			"enum": [
+				"post_title",
+				"menu_order",
+				"post_date",
+				"ID",
+				"post_author",
+				"post_name"
+			]
+		},
+		"order": {
+			"type": "string",
+			"default": "ASC",
+			"enum": ["ASC", "DESC"]
+		},
+		"excludeTree": {
+			"type": "string",
+			"default": ""
+		},
+		"hierarchical": {
+			"type": "boolean",
+			"default": true
+		},
+		"depth": {
+			"type": "number",
+			"default": 0,
+			"minimum": 0,
+			"maximum": 10
+		},
+		"className": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"render": "file:./render.php",
+	"editorScript": "file:./index.js",
+	"textdomain": "pages-dropdown-block"
+}
